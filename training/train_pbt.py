@@ -10,7 +10,7 @@ weights and (perturbed) hyperparameters of better ones. The result is a
 per-agent hyperparameter *schedule*, not a single fixed setting.
 
 Multi-GPU: start one process per GPU with the same arguments plus
-`--pbt_worker_id i --pbt_num_workers N` (see scripts/snellius/). Workers own
+`--pbt_worker_id i --pbt_num_workers N`. Workers own
 agents `i, i+N, i+2N, ...` and synchronise through `--pbt_dir`. Re-running
 the same command resumes from the last completed round.
 

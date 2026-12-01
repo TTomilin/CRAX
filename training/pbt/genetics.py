@@ -180,8 +180,7 @@ class HyperparameterSpec:
 
 
 # Defaults for every PPO hyperparameter the population trainer can change between rounds without
-# recompiling. Ranges follow the MF-PBT Brax configs (lr 1e-5..1e-3, entropy 1e-3..1e-1), widened
-# downwards for entropy because the vision Ant collapses coincided with high policy entropy.
+# recompiling.
 DEFAULT_SEARCH_SPACE: Dict[str, HyperparameterSpec] = {
     'learning_rate': HyperparameterSpec(1e-5, 1e-3, 1e-6, 1e-2),
     'entropy_cost': HyperparameterSpec(1e-4, 5e-2, 1e-6, 0.5),

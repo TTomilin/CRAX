@@ -17,11 +17,8 @@ The multiplier lives in `TrainingState.aux_state`, so an agent that copies
 another's network also inherits its multiplier, and the multiplier's learning
 rate (`lagrangian_coef_rate`) is one more traced hyperparameter.
 
-Agents are trained one after another on the process' GPU. Batching agents
-with `vmap` (as the Brax MF-PBT reference does) is not an option for pixel
-observations: the MJWarp renderer needs a statically-sized, un-vmapped batch
-(see crax/envs/wrappers/pixel_observation_gpu.py), and a single vision agent
-with a few thousand envs already saturates the GPU.
+Agents are trained one after another on the process' GPU (not vmapped), since
+the MJWarp pixel renderer needs a statically-sized, un-vmapped batch.
 """
 
 import functools
